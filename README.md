@@ -1,0 +1,67 @@
+# UDP Sensors for Home Assistant
+
+A Home Assistant integration for temperature and humidity sensors that send
+their readings as UDP packets. Each new sensor ID is added automatically as a
+device. No MQTT broker or Node-RED is needed.
+
+## Install
+
+### With HACS
+
+1. In HACS, open the menu and choose **Custom repositories**.
+2. Add `https://github.com/LundiNord/hass_udp_sensor` with the type **Integration**.
+3. Download **UDP Sensors** and restart Home Assistant.
+
+### By hand
+
+Copy `custom_components/udp_sensors` into `custom_components` in your Home
+Assistant config folder, then restart Home Assistant.
+
+## Set up
+
+1. Go to **Settings > Devices & services > Add integration** and choose **UDP Sensors**.
+2. Set the UDP port (default 5005) and how many minutes without a packet make a
+   sensor unavailable (default 60). You can change both later with **Reconfigure**.
+3. Point your sensors at Home Assistant's IP address and that port.
+
+## Packet format
+
+One reading per packet, as UTF-8 text, in either form:
+
+```
+{"id":"abc123","temp":21.5,"humidity":48}
+abc123,21.5,48
+```
+
+Temperature is in °C (-60 to 125) and humidity in % (0 to 100). In JSON, these
+names also work:
+
+| Value | Names |
+|---|---|
+| ID | `id`, `sensor_id`, `uid` |
+| Temperature | `temp`, `temperature`, `t` |
+| Humidity | `humidity`, `hum`, `h` |
+
+For another format, change `parse_packet` in `custom_components/udp_sensors/parser.py`.
+
+## Try it without a sensor
+
+```
+echo -n '{"id":"test1","temp":21.5,"humidity":48}' | nc -u -w1 <home-assistant-ip> 5005
+```
+
+## If no sensor appears
+
+Packets that can't be read are ignored. To see them in the log, add this to
+`configuration.yaml` and restart:
+
+```yaml
+logger:
+  logs:
+    custom_components.udp_sensors: debug
+```
+
+## Security
+
+UDP has no login or encryption, so anyone on your network can send readings.
+Don't forward the port to the internet.
