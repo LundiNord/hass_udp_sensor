@@ -1,7 +1,7 @@
 # UDP Sensors for Home Assistant
 
-A Home Assistant integration for temperature, humidity and heat index sensors
-that send their readings as UDP packets. Each new sensor ID is added automatically as a
+A Home Assistant integration for temperature, humidity, heat index and gas
+sensors that send their readings as UDP packets. Each new sensor ID is added automatically as a
 device. No MQTT broker or Node-RED is needed.
 
 ## Install
@@ -44,11 +44,11 @@ abc123,21.5,48
 ```
 
 In the first form each packet holds one value. The name starts with `Temp`,
-`Humi` or `HIndex` (heat index), and the rest is the sensor ID, so
+`Humi`, `HIndex` (heat index) or `Gas`, and the rest is the sensor ID, so
 `TempBedroom`, `HumiBedroom` and `HIndexBedroom` become one device. Upper and
 lower case matter.
 
-Temperature and heat index are in °C, and humidity is in %. Temperatures outside -60 to
+Temperature and heat index are in °C, humidity is in % and gas is in ppm. Temperatures outside -60 to
 125 °C and humidity outside 0 to 100 % are ignored. In JSON, these
 names also work:
 
@@ -57,7 +57,8 @@ names also work:
 | ID | `id`, `sensor_id`, `uid` |
 | Temperature | `temp`, `temperature`, `t` |
 | Humidity | `humidity`, `hum`, `h` |
-| Heat index (optional) | `heat_index`, `hindex` |
+| Heat index | `heat_index`, `hindex` |
+| Gas | `gas`, `gas_ppm` |
 
 For another format, change `parse_packet` in `custom_components/udp_sensors/parser.py`.
 
@@ -77,6 +78,11 @@ logger:
   logs:
     custom_components.udp_sensors: debug
 ```
+
+## Gas readings
+
+The integration shows the number the sensor sends and does not calibrate it.
+Don't use it in place of a certified gas, smoke or CO alarm.
 
 ## Security
 

@@ -11,7 +11,11 @@ from homeassistant.components.sensor import (
     SensorStateClass,
 )
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.const import PERCENTAGE, UnitOfTemperature
+from homeassistant.const import (
+    CONCENTRATION_PARTS_PER_MILLION,
+    PERCENTAGE,
+    UnitOfTemperature,
+)
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.device_registry import DeviceInfo
@@ -20,7 +24,7 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.helpers.event import async_call_later
 
 from .const import CONF_TIMEOUT, DEFAULT_TIMEOUT, DOMAIN
-from .parser import HEAT_INDEX, HUMIDITY, TEMPERATURE, Reading
+from .parser import GAS, HEAT_INDEX, HUMIDITY, TEMPERATURE, Reading
 
 DESCRIPTIONS = (
     SensorEntityDescription(
@@ -44,6 +48,15 @@ DESCRIPTIONS = (
         native_unit_of_measurement=UnitOfTemperature.CELSIUS,
         state_class=SensorStateClass.MEASUREMENT,
         suggested_display_precision=1,
+    ),
+    # No device class: "gas" in Home Assistant means a consumed volume
+    SensorEntityDescription(
+        key=GAS,
+        name="Gas",
+        icon="mdi:smoke-detector-variant",
+        native_unit_of_measurement=CONCENTRATION_PARTS_PER_MILLION,
+        state_class=SensorStateClass.MEASUREMENT,
+        suggested_display_precision=0,
     ),
 )
 
