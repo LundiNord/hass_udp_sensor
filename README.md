@@ -8,6 +8,13 @@ device. No MQTT broker or Node-RED is needed.
 
 ### With HACS
 
+[![Open your Home Assistant instance and open this repository in HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=LundiNord&repository=hass_udp_sensor&category=integration)
+
+Click the button, choose **Download**, and restart Home Assistant. You need
+[HACS](https://hacs.xyz/) installed first.
+
+If the button doesn't work, add the repository yourself:
+
 1. In HACS, open the menu and choose **Custom repositories**.
 2. Add `https://github.com/LundiNord/hass_udp_sensor` with the type **Integration**.
 3. Download **UDP Sensors** and restart Home Assistant.
@@ -19,7 +26,9 @@ Assistant config folder, then restart Home Assistant.
 
 ## Set up
 
-1. Go to **Settings > Devices & services > Add integration** and choose **UDP Sensors**.
+[![Open your Home Assistant instance and start setting up UDP Sensors.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=udp_sensors)
+
+1. Click the button, or go to **Settings > Devices & services > Add integration** and choose **UDP Sensors**.
 2. Set the UDP port (default 5005) and how many minutes without a packet make a
    sensor unavailable (default 60). You can change both later with **Reconfigure**.
 3. Point your sensors at Home Assistant's IP address and that port.
