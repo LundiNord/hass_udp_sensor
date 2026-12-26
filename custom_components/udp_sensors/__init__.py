@@ -1,4 +1,4 @@
-"""UDP Sensors: temperature and humidity sensors that send UDP packets."""
+"""UDP Sensors: climate sensors that send UDP packets."""
 
 from __future__ import annotations
 
