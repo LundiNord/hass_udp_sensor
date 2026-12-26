@@ -1,0 +1,26 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "UDP Sensors",
+        "description": "Sensors are added automatically when their first packet arrives.",
+        "data": {
+          "port": "UDP port",
+          "timeout": "Minutes without a packet before a sensor is unavailable"
+        }
+      },
+      "reconfigure": {
+        "title": "UDP Sensors",
+        "description": "Change the port or timeout.",
+        "data": {
+          "port": "UDP port",
+          "timeout": "Minutes without a packet before a sensor is unavailable"
+        }
+      }
+    },
+    "abort": {
+      "reconfigure_successful": "Settings saved.",
+      "single_instance_allowed": "UDP Sensors is already set up."
+    }
+  }
+}

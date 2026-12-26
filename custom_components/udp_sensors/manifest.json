@@ -1,0 +1,15 @@
+{
+  "domain": "udp_sensors",
+  "name": "UDP Sensors",
+  "codeowners": [
+    "@LundiNord"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/LundiNord/hass_udp_sensor",
+  "integration_type": "hub",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/LundiNord/hass_udp_sensor/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "1.0.0"
+}
