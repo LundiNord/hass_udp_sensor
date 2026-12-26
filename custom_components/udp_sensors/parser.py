@@ -10,19 +10,26 @@ from typing import NamedTuple
 TEMPERATURE = "temperature"
 HUMIDITY = "humidity"
 HEAT_INDEX = "heat_index"
+GAS = "gas"
 
 # JSON names for each value
 JSON_NAMES = {
     TEMPERATURE: ("temp", "temperature", "t"),
     HUMIDITY: ("humidity", "hum", "h"),
     HEAT_INDEX: ("heat_index", "hindex"),
+    GAS: ("gas", "gas_ppm"),
 }
 
 # Prefixes of single-value packets, such as TempSchlaf:21.50
-PREFIXES = {"Temp": TEMPERATURE, "Humi": HUMIDITY, "HIndex": HEAT_INDEX}
+PREFIXES = {
+    "Temp": TEMPERATURE,
+    "Humi": HUMIDITY,
+    "HIndex": HEAT_INDEX,
+    "Gas": GAS,
+}
 SINGLE_VALUE = re.compile(rf"({'|'.join(PREFIXES)})([^:]+):([^:]+)")
 
-LIMITS = {TEMPERATURE: (-60, 125), HUMIDITY: (0, 100)}
+LIMITS = {TEMPERATURE: (-60, 125), HUMIDITY: (0, 100), GAS: (0, 1_000_000)}
 
 
 class Reading(NamedTuple):
@@ -35,7 +42,7 @@ class Reading(NamedTuple):
 def parse_packet(data: bytes) -> Reading:
     """Accept any of these, and raise ValueError for anything else.
 
-    TempSchlaf:21.50 (also Humi... and HIndex...)
+    TempSchlaf:21.50 (also Humi..., HIndex... and Gas...)
     {"id":"abc","temp":21.5,"humidity":48}
     abc,21.5,48
     """
